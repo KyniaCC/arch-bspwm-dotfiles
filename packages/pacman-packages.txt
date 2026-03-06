@@ -1,0 +1,32 @@
+# Оконный менеджер и окружение
+bspwm
+sxhkd
+polybar
+rofi
+picom
+dunst
+
+# Приложения
+maim
+mpv
+feh
+git
+
+# Звук
+pulseaudio
+pavucontrol
+pamixer
+playerctl
+
+# Шрифты
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+ttf-nerd-fonts-symbols-common
+noto-fonts
+noto-fonts-cjk
+terminus-font
+ttf-dejavu
+ttf-liberation
+
+# Утилиты
+brightnessctl
