@@ -1,0 +1,29 @@
+# Временные файлы
+*.swp
+*.swo
+*~
+.*.swp
+
+# Секреты
+*.gpg
+*.key
+*.pem
+*password*
+*secret*
+
+# Логи
+*.log
+.cache/
+
+# Большие файлы
+*.raw
+*.bmp
+*.mp4
+*.mkv
+
+# Кеш программ
+.cache/
+.local/share/Trash/
+.config/chromium/
+.config/google-chrome/
+.mozilla/

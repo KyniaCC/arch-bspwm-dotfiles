@@ -1,0 +1,209 @@
+; =============================================
+;             ОСНОВНЫЕ НАСТРОЙКИ
+; =============================================
+
+[colors]
+background = #282A36
+background-alt = #44475A
+foreground = #F8F8F2
+foreground-alt = #BD93F9
+primary = #50FA7B
+secondary = #FFB86C
+alert = #FF5555
+disabled = #6272A4
+
+; =============================================
+;             НАСТРОЙКИ ПАНЕЛИ
+; =============================================
+
+[bar/main]
+width = 100%
+height = 32
+offset-y = 2
+radius = 10
+background = ${colors.background}
+foreground = ${colors.foreground}
+line-size = 2
+border-size = 0
+padding-left = 10
+padding-right = 10
+module-margin = 2
+cursor-click = pointer
+
+font-0 = JetBrainsMono Nerd Font:size=10;2
+font-1 = Noto Sans CJK JP:size=10;2
+font-2 = Font Awesome 6 Free:size=10;2
+font-3 = Font Awesome 6 Brands:size=10;2
+
+modules-left = bspwm
+modules-center = date
+modules-right = cpu memory network-wifi battery xkeyboard
+
+scroll-up = bspwm-desknext
+scroll-down = bspwm-deskprev
+
+; =============================================
+;             МОДУЛЬ BSPWM
+; =============================================
+
+[module/bspwm]
+type = internal/bspwm
+pin-workspaces = true
+enable-click = true
+enable-scroll = true
+
+format = <label-state> <label-mode>
+
+; Активный рабочий стол
+label-focused = %index%
+label-focused-background = ${colors.primary}
+label-focused-foreground = ${colors.background}
+label-focused-padding = 2
+
+; Занятые (есть окна)
+label-occupied = %index%
+label-occupied-foreground = ${colors.foreground}
+label-occupied-padding = 2
+
+; Срочные (мигающие окна)
+label-urgent = %index%!
+label-urgent-background = ${colors.alert}
+label-urgent-padding = 2
+
+; Пустые
+label-empty = %index%
+label-empty-foreground = ${colors.disabled}
+label-empty-padding = 2
+
+; =============================================
+;             МОДУЛЬ ДАТЫ
+; =============================================
+
+[module/date]
+type = internal/date
+interval = 1
+
+date = %A, %d %B %H:%M
+date-alt = %Y-%m-%d %H:%M:%S
+format = <label>
+label = %date%
+label-foreground = ${colors.foreground}
+label-font = 1
+
+; =============================================
+;        МОДУЛЬ ПРОЦЕССОРА
+; =============================================
+
+[module/cpu]
+type = internal/cpu
+interval = 1.0
+
+; Убрал второй значок и полоску, оставил только иконку и проценты
+format = <label> <label-load>
+label =                     ; Иконка процессора
+label-foreground = ${colors.primary}
+
+; Показывает загрузку CPU в процентах (только число)
+label-load = %percentage%%%
+label-load-foreground = ${colors.foreground}
+label-load-font = 0
+
+; =============================================
+;        МОДУЛЬ ПАМЯТИ (ТОЛЬКО ЧИСЛО)
+; =============================================
+
+[module/memory]
+type = internal/memory
+interval = 2
+
+; Убрал второй значок и полоску, оставил только иконку и проценты
+format = <label> <label-used>
+label =                     ; Иконка памяти
+label-foreground = ${colors.secondary}
+
+; Показывает использование RAM в процентах (только число)
+label-used = %percentage_used%%%
+label-used-foreground = ${colors.foreground}
+label-used-font = 0
+
+; =============================================
+;             МОДУЛЬ WI-FI
+; =============================================
+
+[module/network-wifi]
+type = internal/network
+interface = wlo1
+interval = 1.0
+
+format-connected = <ramp-signal> <label-connected> <label-speed>
+label-connected = %essid%
+label-connected-foreground = ${colors.primary}
+
+; Скорость интернета
+label-speed = ﱮ %downspeed% ﱭ %upspeed%
+label-speed-foreground = ${colors.foreground}
+
+format-disconnected = <label-disconnected>
+label-disconnected = 睊 Нет сети
+label-disconnected-foreground = ${colors.alert}
+
+; Индикатор силы сигнала
+ramp-signal-0 = 
+ramp-signal-1 = 
+ramp-signal-2 = 直
+ramp-signal-3 = 
+ramp-signal-4 = 
+ramp-signal-foreground = ${colors.primary}
+
+; =============================================
+;             МОДУЛЬ БАТАРЕИ
+; =============================================
+
+[module/battery]
+type = internal/battery
+full-at = 98
+battery = BAT0
+adapter = AC
+
+format-charging = <animation-charging> <label-charging>
+label-charging = %percentage%% (⚡)
+label-charging-foreground = ${colors.primary}
+
+format-discharging = <ramp-capacity> <label-discharging>
+label-discharging = %percentage%%
+label-discharging-foreground = ${colors.foreground}
+
+format-full = <label-full>
+label-full =  100%
+label-full-foreground = ${colors.primary}
+
+; Графическая индикация заряда
+ramp-capacity-0 = 
+ramp-capacity-1 = 
+ramp-capacity-2 = 
+ramp-capacity-3 = 
+ramp-capacity-4 = 
+ramp-capacity-foreground-0 = ${colors.alert}
+ramp-capacity-foreground-1 = ${colors.secondary}
+ramp-capacity-foreground-2 = ${colors.foreground}
+ramp-capacity-foreground-3 = ${colors.foreground}
+ramp-capacity-foreground-4 = ${colors.primary}
+
+; Анимация зарядки
+animation-charging-0 = 
+animation-charging-1 = 
+animation-charging-2 = 
+animation-charging-3 = 
+animation-charging-4 = 
+animation-charging-framerate = 500
+
+; =============================================
+;        МОДУЛЬ РАСКЛАДКИ КЛАВИАТУРЫ
+; =============================================
+
+[module/xkeyboard]
+type = internal/xkeyboard
+format = <label-layout>
+label-layout = %layout%
+label-layout-foreground = ${colors.secondary}
+label-layout-font = 2

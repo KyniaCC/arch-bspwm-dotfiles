@@ -1,0 +1,265 @@
+# =============================================
+#            sxhkdrc - горячие клавиши BSPWM
+# =============================================
+# super = mod4 (клавиша Windows)
+# alt = mod1
+# control = ctrl
+# shift = shift
+
+# =============================================
+#            ЗАПУСК ПРОГРАММ
+# =============================================
+
+# Терминал
+super + Return
+    kitty
+
+# Меню запуска программ
+super + d
+    rofi -show run
+
+# Меню приложений (альтернатива)
+super + shift + d
+    rofi -show drun
+
+# Браузер
+super + b
+    firefox
+
+# Файловый менеджер
+super + e
+    pcmanfm
+
+# Менеджер звука
+super + v
+    pavucontrol
+
+# Менеджер сети
+super + n
+    nm-connection-editor
+
+# Скриншот всего экрана
+Print
+    maim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+
+# Скриншот области
+shift + Print
+    maim -s ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+
+# Скриншот в буфер обмена
+control + Print
+    maim -s | xclip -selection clipboard -t image/png
+
+# =============================================
+#            УПРАВЛЕНИЕ ОКНАМИ
+# =============================================
+
+# Закрыть окно
+super + q
+    bspc node -c
+
+# Закрыть все окна на рабочем столе
+super + shift + q
+    bspc query -N -d | xargs -I {} bspc node {} -c
+
+# Переключение фокуса (vim-стрелки)
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+
+# Перемещение окна (меняет местами)
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+# Перемещение окна с мышью (зажать super и тащить)
+super + button1
+    bspc node -m pointer
+
+# Изменение размера окна мышью
+super + button3
+    bspc node -z pointer
+
+# =============================================
+#            ПЛАВАЮЩИЙ/ТАЙЛОВЫЙ РЕЖИМ
+# =============================================
+
+# Переключить в плавающий режим
+super + space
+    bspc node -t floating
+
+# Переключить в тайловый режим
+super + shift + space
+    bspc node -t tiled
+
+# Переключить в полноэкранный режим
+super + f
+    bspc node -t fullscreen
+
+# Переключить в псевдо-тайловый режим
+super + control + space
+    bspc node -t pseudo_tiled
+
+# =============================================
+#            ИЗМЕНЕНИЕ РАЗМЕРА ОКОН
+# =============================================
+
+# Увеличить/уменьшить размер окна
+super + alt + {h,j,k,l}
+    bspc node -z {left -20 0, bottom 0 20, top 0 -20, right 20 0}
+
+# Сбросить размер окна
+super + alt + r
+    bspc node -z reset
+
+# =============================================
+#            РАБОЧИЕ СТОЛЫ (ДЕСКТОПЫ)
+# =============================================
+
+# Переключение на рабочий стол 1-9,0 (10)
+super + {1-9,0}
+    bspc desktop -f '^{1-9,10}'
+
+# Переместить окно на другой рабочий стол
+super + shift + {1-9,0}
+    bspc node -d '^{1-9,10}'
+
+# Переключение на следующий/предыдущий рабочий стол
+super + bracket{left,right}
+    bspc desktop -f {prev,next}
+
+# Переместить окно на следующий/предыдущий рабочий стол
+super + shift + bracket{left,right}
+    bspc node -d {prev,next} --follow
+
+# Отправить окно на другой рабочий стол и переключиться
+super + control + {1-9,0}
+    bspc node -d '^{1-9,10}' --follow
+
+# =============================================
+#            МОНИТОРЫ (НЕСКОЛЬКО ЭКРАНОВ)
+# =============================================
+
+# Переключение на следующий/предыдущий монитор
+super + period
+    bspc monitor -f next
+
+super + comma
+    bspc monitor -f prev
+
+# Переместить окно на другой монитор
+super + shift + period
+    bspc node -m next
+
+super + shift + comma
+    bspc node -m prev
+
+# =============================================
+#            РЕЖИМЫ РАБОЧИХ СТОЛОВ
+# =============================================
+
+# Переключение режима рабочего стола (моно/тайлинг)
+super + m
+    bspc desktop -l next
+
+# Переключение между моно-режимом и обычным
+super + shift + m
+    bspc desktop -l {monocle,tiled}
+
+# =============================================
+#            УПРАВЛЕНИЕ ГРОМКОСТЬЮ
+# =============================================
+
+# Клавиши громкости (если есть на клавиатуре)
+XF86AudioRaiseVolume
+    pamixer -i 5
+
+XF86AudioLowerVolume
+    pamixer -d 5
+
+XF86AudioMute
+    pamixer -t
+
+# Альтернативные комбинации (Super + F9/F10/F11)
+super + F9
+    pamixer -d 5
+
+super + F10
+    pamixer -i 5
+
+super + F11
+    pamixer -t
+
+# =============================================
+#            УПРАВЛЕНИЕ ЯРКОСТЬЮ (НОУТБУК)
+# =============================================
+
+# Клавиши яркости
+XF86MonBrightnessUp
+    brightnessctl set +5%
+
+XF86MonBrightnessDown
+    brightnessctl set 5%-
+
+# Альтернативные комбинации
+super + F6
+    brightnessctl set 5%-
+
+super + F7
+    brightnessctl set +5%
+
+# =============================================
+#            УПРАВЛЕНИЕ BSPWM
+# =============================================
+
+# Перезапустить BSPWM (после изменений в bspwmrc)
+super + control + r
+    bspc wm -r
+
+# Перезапустить sxhkd (после изменений в sxhkdrc)
+super + control + s
+    pkill -USR1 -x sxhkd
+
+# Выйти из BSPWM (вернуться в консоль/экран входа)
+super + alt + q
+    bspc quit
+
+# =============================================
+#            МУЛЬТИМЕДИА
+# =============================================
+
+# Воспроизведение/пауза (Spotify, mpv, etc)
+XF86AudioPlay
+    playerctl play-pause
+
+# Следующий трек
+XF86AudioNext
+    playerctl next
+
+# Предыдущий трек
+XF86AudioPrev
+    playerctl previous
+
+# Альтернативные комбинации
+super + z
+    playerctl play-pause
+
+super + x
+    playerctl next
+
+super + c
+    playerctl previous
+
+# =============================================
+#            МОЩНОСТЬ (SUSPEND/HIBERNATE)
+# =============================================
+
+# Спящий режим
+super + p
+    systemctl suspend
+
+# =============================================
+#            ПОЛЬЗОВАТЕЛЬСКИЕ СКРИПТЫ
+# =============================================
+
+# Показать список окон
+super + w
+    rofi -show window

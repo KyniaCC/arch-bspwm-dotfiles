@@ -1,0 +1,109 @@
+#!/bin/sh
+
+# MONITOR
+bspc monitor -d I II III IV V VI VII VIII IX X
+
+
+# =============================================
+#           АВТОЗАПУСК DAEMON
+# =============================================
+
+# Горячии клавиши
+pgrep -x sxhkd > /dev/null || sxhkd &
+
+# Тени и прозрачность
+picom -b --config ~/.config/picom/picom.conf &
+
+# Обои
+feh --bg-scale ~/wallpapers/background.jpg &
+
+# Панель polybar
+~/.config/polybar/launch.sh &
+
+# Уведомления
+dunst &
+
+# Сетевой аплет
+nm-applet &
+
+
+# =============================================
+#           НАСТРОЙКИ ВНЕШНЕГО ВИДА
+# =============================================
+
+# Границы окон
+bspc config border_width            3        # Толщина границы
+bspc config window_gap              5        # Отступ между окнами
+bspc config focused_border_color  "#6272A4"  # Цвет активного окна (зеленый)
+bspc config normal_border_color   "#000000"  # Цвет неактивных окон (сизый)
+bspc config urgent_border_color   "#FF5555"  # Цвет срочных окон (красный)
+
+# Поведение границ
+bspc config borderless_monocle      true     # Без границ в моно-режиме
+bspc config gapless_monocle         false    # Без отступов в моно-режиме
+bspc config single_monocle          true     # Одно окно на весь экран
+
+
+# =============================================
+#           НАСТРОЙКИ ФОКУСА
+# =============================================
+
+# Фокус следует за мышью
+bspc config focus_follows_pointer   true
+bspc config pointer_follows_focus   true
+bspc config pointer_follows_monitor true
+
+# Автоматический фокус на новых окнах
+bspc config focus_by_urgency        true
+bspc config automatic_scheme        cycle
+
+# Клик по окну дает фокус
+bspc config focus_on_click          true
+
+
+# =============================================
+#           НАСТРОЙКИ ТАЙЛИНГА
+# =============================================
+
+# Соотношение сторон при разделении (0.5 = 50/50)
+bspc config split_ratio          0.5
+
+# Направление разделения (spiral - спираль, alternate - чередование, second_child)
+bspc config initial_polarity       spiral
+
+# Удалять пустые рабочие столы
+bspc config remove_disabled_monitors true
+bspc config remove_unplugged_monitors true
+
+
+# =============================================
+#           ПРАВИЛА ДЛЯ ОКОН
+# =============================================
+
+# Плавающие окна
+bspc rule -a Gimp state=floating
+bspc rule -a feh state=floating
+bspc rule -a "mpv" state=floating
+
+# =============================================
+#           ЭКСПОРТ ПЕРЕМЕННЫХ
+# =============================================
+
+# Для корректной работы некоторых приложений
+export _JAVA_AWT_WM_NONREPARENTING=1
+export QT_QPA_PLATFORMTHEME="qt5ct"
+
+
+# =============================================
+#           ПОЛЬЗОВАТЕЛЬСКИЕ СКРИПТЫ
+# =============================================
+
+# Синхронизация времени
+timedatectl set-ntp true &
+
+
+# =============================================
+#           ПРИМЕЧАНИЯ
+# =============================================
+
+echo "BSPWM загружен успешно!" > /tmp/bspwm.log
